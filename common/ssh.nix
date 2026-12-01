@@ -12,32 +12,29 @@
       }
     ];
 
-    # https://www.ssh-audit.com/
+    # https://man7.org/linux/man-pages/man5/sshd_config.5.html
     settings = {
       PermitRootLogin = "yes";
       PasswordAuthentication = false;
       KbdInteractiveAuthentication = false;
 
+      # Hybrid post-quantum KEX first (ML-KEM, then NTRU Prime), X25519 as classical fallback.
       KexAlgorithms = [
+        "mlkem768x25519-sha256"
+        "sntrup761x25519-sha512"
         "sntrup761x25519-sha512@openssh.com"
         "curve25519-sha256"
         "curve25519-sha256@libssh.org"
-        "diffie-hellman-group18-sha512"
-        "diffie-hellman-group-exchange-sha256"
-        "diffie-hellman-group16-sha512"
       ];
+      # AEAD-only. The Macs list only applies if a non-AEAD cipher is ever added back.
       Ciphers = [
         "chacha20-poly1305@openssh.com"
         "aes256-gcm@openssh.com"
-        "aes256-ctr"
-        "aes192-ctr"
         "aes128-gcm@openssh.com"
-        "aes128-ctr"
       ];
       Macs = [
         "hmac-sha2-512-etm@openssh.com"
         "hmac-sha2-256-etm@openssh.com"
-        "umac-128-etm@openssh.com"
       ];
     };
     extraConfig = ''
