@@ -3,7 +3,7 @@
   i18n.defaultLocale = "en_US.UTF-8";
   console.keyMap = "us";
 
-  services.journald.extraConfig = "SystemMaxUse=1G";
+  services.journald.settings.Journal.SystemMaxUse = "1G";
 
   boot.kernel.sysctl = {
     "vm.swappiness" = 25;

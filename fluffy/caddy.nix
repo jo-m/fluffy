@@ -50,9 +50,9 @@ in {
         # https://github.com/mholt/caddy-webdav
         "github.com/mholt/caddy-webdav@v0.0.0-20260127042217-fa2f366b0d75"
         # https://github.com/greenpau/caddy-security
-        "github.com/greenpau/caddy-security@v1.4.1"
+        "github.com/greenpau/caddy-security@v1.8.1"
       ];
-      hash = "sha256-RpeBDPd17mF+flxFfHf4Kr46z5jOqxF/87bj3Uvp77I=";
+      hash = "sha256-T4Rh6wCuWZ+6BioUTBI/zgW7BE6sr/2nQso0+B+pBoY=";
     };
 
     environmentFile = config.sops.templates.caddy-env-file.path;
