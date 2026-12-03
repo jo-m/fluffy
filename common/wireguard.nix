@@ -1,6 +1,7 @@
 {
   config,
   lib,
+  pkgs,
   ...
 }: let
   cfg = config.services.wireguard;
@@ -76,6 +77,8 @@ in {
     systemd.services."wireguard-${cfg.iface}".after = ["sops-install-secrets.service"];
 
     networking.firewall.allowedUDPPorts = lib.optional (cfg.listen-port != null) cfg.listen-port;
+
+    environment.systemPackages = [pkgs.wireguard-tools];
 
     systemd.network = {
       enable = true;
