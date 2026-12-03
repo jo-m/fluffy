@@ -4,11 +4,14 @@
     allowSFTP = true;
     ports = [4721];
 
-    # Only generate an ed25519 host key.
     hostKeys = [
       {
         path = "/etc/ssh/ssh_host_ed25519_key";
         type = "ed25519";
+      }
+      {
+        path = "/etc/ssh/ssh_host_mldsa44_ed25519_key";
+        type = "mldsa44-ed25519";
       }
     ];
 
