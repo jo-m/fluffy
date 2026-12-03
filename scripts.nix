@@ -99,16 +99,20 @@
     fluffy_privkey="$("$wg" genkey)"
     foggy_pubkey="$(printf '%s' "$foggy_privkey" | "$wg" pubkey)"
     fluffy_pubkey="$(printf '%s' "$fluffy_privkey" | "$wg" pubkey)"
+    psk="$("$wg" genpsk)"
 
     # Each host stores its own private key encrypted, and the peer's public
     # key in the clear (`_unencrypted` suffix), so the peer key can be read
-    # without decrypting the file.
+    # without decrypting the file. The preshared key is shared by both hosts
+    # and stored encrypted in both files.
     set_secret secrets-foggy.yaml '["wireguard"]["private-key"]' "$foggy_privkey"
     set_secret secrets-foggy.yaml '["wireguard"]["fluffy-pubkey_unencrypted"]' "$fluffy_pubkey"
+    set_secret secrets-foggy.yaml '["wireguard"]["preshared-key"]' "$psk"
     set_secret secrets-fluffy.yaml '["wireguard"]["private-key"]' "$fluffy_privkey"
     set_secret secrets-fluffy.yaml '["wireguard"]["foggy-pubkey_unencrypted"]' "$foggy_pubkey"
+    set_secret secrets-fluffy.yaml '["wireguard"]["preshared-key"]' "$psk"
 
-    echo "Updated wireguard keys in secrets-foggy.yaml and secrets-fluffy.yaml"
+    echo "Updated wireguard keys and preshared key in secrets-foggy.yaml and secrets-fluffy.yaml"
   '';
 
   gen-foggy-ca = pkgs.writeShellScriptBin "gen-foggy-ca" ''

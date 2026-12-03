@@ -62,6 +62,13 @@ in {
     sops.templates.wg-peer-public-key.content = config.sops.placeholder.${cfg.peer-public-key-secret};
     sops.templates.wg-peer-public-key.owner = "systemd-network";
 
+    sops.secrets."wireguard/preshared-key" = {
+      # The rendered unit only references the key file, so restart the tunnel explicitly when the key changes.
+      restartUnits = ["wireguard-${cfg.iface}.service"];
+    };
+    sops.templates.wg-preshared-key.content = config.sops.placeholder."wireguard/preshared-key";
+    sops.templates.wg-preshared-key.owner = "systemd-network";
+
     # Secrets are currently installed by the activation script, which runs
     # before any service. If userborn/systemd-sysusers is ever enabled,
     # sops-nix switches to a boot-time unit without ordering guarantees, so
@@ -98,6 +105,7 @@ in {
         wireguardPeers = [
           ({
               PublicKeyFile = config.sops.templates.wg-peer-public-key.path;
+              PresharedKeyFile = config.sops.templates.wg-preshared-key.path;
               AllowedIPs = ["${cfg.peer-address}/32"];
             }
             // lib.optionalAttrs (cfg.peer-endpoint != null) {
