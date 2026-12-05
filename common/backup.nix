@@ -31,6 +31,7 @@ in {
   sops.secrets."borg-backup/repo-hostkeys".owner = "root";
   programs.ssh.extraConfig = ''
     GlobalKnownHostsFile ${config.sops.secrets."borg-backup/repo-hostkeys".path}
+    KexAlgorithms mlkem768x25519-sha256,sntrup761x25519-sha512,sntrup761x25519-sha512@openssh.com,ecdh-sha2-nistp384,ecdh-sha2-nistp521
   '';
 
   # Start and monitor manually:
