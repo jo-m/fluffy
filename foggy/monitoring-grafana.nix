@@ -43,6 +43,11 @@ in {
       # Since NixOS 26.05 there is no longer a default
       # and hardcoding it is fine for our case (no secrets in the db).
       security.secret_key = "SW2YcwTIb9zpOOhoPsMm";
+      # Enable SQLite WAL.
+      database = {
+        wal = true;
+        query_retries = 5;
+      };
     };
     openFirewall = false;
 
